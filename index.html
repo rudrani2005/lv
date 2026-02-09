@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="speech-bubble" id="bubble">
+    Hi! Himu 🐼<br>Click anywhere to continue 💕
+  </div>
+
+  <div class="bubu-section" onclick="nextDialogue()">
+    <img src="bubu.jpeg" alt="Bubu Panda" class="bubu-img">
+
+    <!-- BUTTON -->
+    <button id="startBtn" style="display:none;"
+      onclick="window.location.href='rose-game.html'">
+      Start Rose Day 🌹
+    </button>
+  </div>
+
+</div>
+
+<script>
+const dialogues = [
+  "Hi! Himu 🐼<br>Click anywhere to continue 💕",
+  "I have valentine week hunt for you 👀💖",
+  "Complete every challenge to get your reward 🥹",
+  "Lessgoooo 😳🔥",
+  "Happy Valentine’s 💍💖"
+];
+
+let index = 0;
+const bubble = document.getElementById("bubble");
+const startBtn = document.getElementById("startBtn");
+
+function nextDialogue() {
+  if (index < dialogues.length - 1) {
+    index++;
+    bubble.innerHTML = dialogues[index];
+  }
+
+  if (dialogues[index] === "Happy Valentine’s 💍💖") {
+    startBtn.style.display = "inline-block";
+  }
+}
+</script>
+
+</body>
+</html>

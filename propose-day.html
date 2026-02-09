@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Find the Ring 💍</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="ring-page">
+
+<h2>💖 Find the Ring 💍</h2>
+<p id="hint">Click the box that hides the ring 🌹</p>
+<div class="ring-game" id="game"></div>
+<p id="result"></p>
+
+<script>
+const game=document.getElementById("game");
+const result=document.getElementById("result");
+const totalBoxes=9;
+const ringIndex=Math.floor(Math.random()*totalBoxes);
+
+for(let i=0;i<totalBoxes;i++){
+  const box=document.createElement("div");
+  box.className="ring-box";
+  box.innerText="🎁";
+  box.onclick=()=>{
+    if(i===ringIndex){
+      box.innerText="💍";
+      result.innerHTML="🎉 You found it! 🎉<br>I knew you’d find my ring…💖";
+      const btn=document.createElement("button");
+      btn.className="continue-button";
+      btn.innerText="Continue ➡️";
+      btn.onclick=()=>{window.location.href="chocolate.html";}
+      result.appendChild(document.createElement("br"));
+      result.appendChild(btn);
+    }else{
+      box.innerText="❌";
+      box.style.pointerEvents="none";
+    }
+  };
+  game.appendChild(box);
+}
+</script>
+</body>
+</html>
